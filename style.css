@@ -4,7 +4,8 @@
   --ink: #24261f;
   --ink2: #5c634f;
   --leaf: #406b47;
-  --terracotta: #bf6e45;
+  --on-leaf: #ffffff;
+  --terracotta: #a8542e;
   --rule: rgba(36, 38, 31, 0.12);
 }
 @media (prefers-color-scheme: dark) {
@@ -14,6 +15,7 @@
     --ink: #ece6d6;
     --ink2: #a6a88f;
     --leaf: #6fa173;
+    --on-leaf: #171610;
     --terracotta: #d38857;
     --rule: rgba(236, 230, 214, 0.14);
   }
@@ -28,7 +30,7 @@ body {
 }
 main { max-width: 640px; margin: 0 auto; }
 .mark { display: block; width: 96px; height: 96px; margin: 0 auto 20px; }
-h1 { font-size: 2rem; text-align: center; margin-bottom: 6px; }
+h1 { font-size: 2rem; line-height: 1.25; text-align: center; margin-bottom: 6px; }
 .tagline {
   text-align: center; color: var(--ink2); font-style: italic;
   margin-bottom: 40px;
@@ -49,3 +51,30 @@ strong { color: var(--ink); }
   text-align: center; color: var(--ink2); font-size: 0.9rem;
 }
 .effective { text-align: center; color: var(--ink2); font-size: 0.9rem; margin-bottom: 32px; }
+
+/* The letter and the quote checker both use these. */
+.small { margin: 0; color: var(--ink2); font-size: 0.9rem; text-align: center; }
+.kicker { color: var(--terracotta); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.bubble { display: flex; gap: 14px; align-items: center; background: var(--card); border-radius: 16px; padding: 16px 18px; }
+.bubble p { margin: 0; line-height: 1.45; }
+.bubble img { flex: none; }
+
+.primary {
+  display: block; width: 100%; padding: 15px 20px; border: 0; border-radius: 14px;
+  background: var(--leaf); color: var(--on-leaf); font: inherit; font-size: 1.05rem;
+  text-align: center; text-decoration: none; cursor: pointer;
+}
+.quiet { padding: 6px; border: 0; background: none; color: var(--leaf); font: inherit; cursor: pointer; }
+.outlined {
+  display: inline-block; margin-top: 4px; padding: 8px 16px; border: 1.5px solid var(--leaf);
+  border-radius: 10px; color: var(--leaf); text-decoration: none;
+}
+.primary:focus-visible, .quiet:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--terracotta); outline-offset: 3px;
+}
+
+.about { display: flex; gap: 18px; margin-top: 26px; }
+.about img { flex: none; }
+.about h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.about p + p { margin-top: 8px; }

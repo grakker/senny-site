@@ -1,0 +1,34 @@
+main { max-width: 600px; }
+[hidden] { display: none !important; }
+.back { margin-bottom: 28px; font-size: 0.95rem; }
+h1 { margin-bottom: 14px; }
+.saying { font-size: 1.7rem; line-height: 1.3; text-align: left; text-wrap: balance; }
+.kicker { margin-bottom: 6px; }
+.lead { margin-bottom: 24px; color: var(--ink2); text-align: center; }
+h3 { margin: 20px 0 6px; font-size: 1.05rem; }
+blockquote { font-size: 1.25rem; font-weight: bold; line-height: 1.45; }
+.by { margin: 10px 0 18px; color: var(--ink2); font-size: 0.95rem; }
+p.small { margin: 14px 0; text-align: left; }
+.about { margin-top: 48px; }
+
+/* The verdict is a word first. The color only says it again. */
+.verdict { margin: 4px 0 18px; font-size: 2.4rem; font-weight: bold; line-height: 1.2; }
+.no { color: var(--terracotta); }
+.yes { color: var(--leaf); }
+.close { color: var(--ink2); }
+.sayings { padding: 0; list-style: none; }
+.sayings li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.sayings a { text-decoration: none; }
+.tag { flex: none; font-size: 0.85rem; }
+
+form.card { display: grid; gap: 14px; }
+form .kicker { margin: 0; }
+textarea, select { width: 100%; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 1.05rem; padding: 10px 12px; }
+textarea { resize: vertical; line-height: 1.45; }
+::placeholder { color: var(--ink2); opacity: 0.8; }
+.who { display: grid; gap: 6px; }
+form .small { margin: 0; text-align: center; }
+#answer { display: grid; gap: 14px; margin: 28px 0; scroll-margin-top: 20px; }
+#answer > * { margin: 0; }
+.line blockquote { font-size: 1.1rem; }
+.line .by { margin: 8px 0; }

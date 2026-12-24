@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>A letter for you</title>
+<meta name="description" content="A few good words, picked for you and sealed with wax.">
+<meta property="og:title" content="A letter for you">
+<meta property="og:description" content="A few good words, picked for you and sealed with wax.">
+<meta property="og:image" content="https://grakker.github.io/senny-site/letter/card.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6790199078">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="letter.css">
+<link rel="icon" href="../senny.png">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<main>
+  <noscript><p class="lead">This letter needs JavaScript to unfold. It is all inside the link, so there is nobody else to ask.</p></noscript>
+
+  <!-- One of these shows at a time. page.js picks. -->
+
+  <section id="closed" hidden>
+    <div class="desk">
+      <svg class="envelope" viewBox="0 0 300 200" role="img" aria-label="An envelope, sealed with wax">
+        <rect class="paper" width="300" height="200" rx="9"/>
+        <path class="crease" d="M3 198L150 100L297 198"/>
+        <g class="flap">
+          <path class="flap-paper" d="M0 9Q0 0 9 0H291Q300 0 300 9L159 118.6Q150 124 141 118.6Z"/>
+        </g>
+        <g class="seal">
+          <g transform="translate(150 116)">
+            <path class="wax" d="M38.5 0.0L38.5 3.4L38.1 6.7L37.4 10.0L36.6 13.3L35.4 16.5L33.8 19.5L31.8 22.3L29.4 24.7L26.6 26.6L23.8 28.3L21.0 30.0L18.3 31.7L15.7 33.6L12.9 35.6L10.0 37.5L6.9 38.9L3.5 39.7L0.0 39.7L-3.4 39.1L-6.7 37.9L-9.8 36.6L-12.8 35.3L-15.8 33.9L-18.7 32.4L-21.5 30.8L-24.2 28.8L-26.6 26.6L-28.9 24.2L-31.0 21.7L-33.1 19.1L-35.1 16.4L-36.9 13.4L-38.3 10.3L-39.1 6.9L-39.1 3.4L-38.5 0.0L-37.5 -3.3L-36.3 -6.4L-35.2 -9.4L-34.3 -12.5L-33.6 -15.7L-32.8 -18.9L-31.7 -22.2L-30.0 -25.2L-27.8 -27.8L-25.2 -30.1L-22.3 -31.9L-19.3 -33.5L-16.2 -34.8L-13.1 -36.0L-9.9 -36.9L-6.6 -37.4L-3.3 -37.5L-0.0 -37.3L3.2 -36.9L6.4 -36.4L9.7 -36.0L13.0 -35.6L16.4 -35.1L19.8 -34.2L22.9 -32.7L25.6 -30.6L27.8 -27.8L29.5 -24.8L30.8 -21.6L32.0 -18.5L33.3 -15.5L34.7 -12.6L36.0 -9.7L37.3 -6.6L38.1 -3.3Z"/>
+            <circle class="wax-face" r="32"/>
+            <svg class="senny" x="-24" y="-24" width="48" height="48" viewBox="7 6.5 86 86">
+              <mask id="cut">
+                <rect width="100" height="100" fill="#fff"/>
+                <path d="M22 49.56Q22 84.84 50 84Q78 84.84 78 49.56Q62.32 42 50 54.6Q37.68 42 22 49.56Z" fill="#000"/>
+                <circle cx="41" cy="41.5" r="3.5" fill="#000"/><circle cx="59" cy="41.5" r="3.5" fill="#000"/>
+                <rect x="35" y="31.75" width="12" height="3.5" rx="1.75" fill="#000"/><rect x="53" y="31.75" width="12" height="3.5" rx="1.75" fill="#000"/>
+              </mask>
+              <ellipse cx="17" cy="38" rx="5" ry="10" transform="rotate(-38 17 38)"/>
+              <ellipse cx="24" cy="25" rx="5" ry="10" transform="rotate(-16 24 25)"/>
+              <ellipse cx="83" cy="38" rx="5" ry="10" transform="rotate(38 83 38)"/>
+              <ellipse cx="76" cy="25" rx="5" ry="10" transform="rotate(16 76 25)"/>
+              <ellipse cx="50" cy="45" rx="26" ry="28" mask="url(#cut)"/>
+              <path opacity=".55" d="M22 49.56Q22 84.84 50 84Q78 84.84 78 49.56Q62.32 42 50 54.6Q37.68 42 22 49.56Z"/>
+              <path class="smile" d="M42 53.25Q50 63.65 58 53.25"/>
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <h1 id="closed-title">A letter for you</h1>
+    <p class="when" id="closed-when"></p>
+    <div class="bubble"><img src="../senny.png" alt="Senny" width="48" height="48"><p id="closed-line"></p></div>
+    <button class="primary" id="break" hidden>Break the seal</button>
+    <div id="waiting" hidden>
+      <a class="primary" id="remind" download="letter.ics">Remind me when it opens</a>
+      <p class="small">Come back to this same link. The letter is folded up inside it.</p>
+    </div>
+    <p class="small in-app"><a data-open-in-app>Already have Senny? Open it there.</a></p>
+  </section>
+
+  <section id="open" hidden>
+    <div class="card note" id="note">
+      <p id="note-text"></p>
+      <p class="signature" id="note-from"></p>
+    </div>
+    <p class="small" id="enclosed">Enclosed</p>
+    <div id="passage"></div>
+    <button class="primary" data-write>Write back</button>
+    <p class="small in-app"><a data-open-in-app>Already have Senny? Keep it there.</a></p>
+    <div class="card about">
+      <img src="../senny.png" alt="" width="64" height="64">
+      <div>
+        <h2>Who's Senny?</h2>
+        <p>A philosopher who lives in your phone. One short reading a day, in plain English, and a sanctuary that grows by a stone each time you show up. Free, with no ads and no subscription.</p>
+        <p><a class="outlined" href="https://apps.apple.com/app/id6790199078">Get Senny</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="write" hidden>
+    <h1>Write a letter</h1>
+    <p class="lead">Pick a good line, say why, and seal it.</p>
+    <form id="form">
+      <div class="card enclosure">
+        <div class="row"><span class="kicker">Enclosed</span><button type="button" class="quiet" id="swap">Another line</button></div>
+        <blockquote id="line"></blockquote>
+        <p class="small" id="line-by"></p>
+      </div>
+      <div class="card paper-card">
+        <label class="hidden" for="text">Your note</label>
+        <textarea id="text" rows="4" maxlength="1000" placeholder="Why it made you think of them"></textarea>
+        <p class="small" id="left" hidden></p>
+        <div class="from"><label for="name">From</label><input id="name" maxlength="80" autocomplete="given-name" placeholder="Your name"></div>
+      </div>
+      <fieldset>
+        <legend class="kicker">Opens</legend>
+        <label><input type="radio" name="opens" value="morning" checked><span id="morning">Tomorrow morning</span></label>
+        <label><input type="radio" name="opens" value="now"><span>Right away</span></label>
+      </fieldset>
+      <button class="primary">Seal it</button>
+      <p class="small">The letter travels inside its own link. This website never sees it, and neither do I. I'm a philosopher, not a post office.</p>
+    </form>
+  </section>
+
+  <section id="sealed" hidden>
+    <div class="desk" id="desk"></div>
+    <h1>Sealed</h1>
+    <p class="lead" id="sealed-line"></p>
+    <button class="primary" id="send">Send it</button>
+    <button class="quiet" id="change">Change something</button>
+  </section>
+
+  <section id="lost" hidden>
+    <img class="mark" src="../senny.png" alt="Senny, a friendly cartoon philosopher">
+    <h1>Part of this letter is missing</h1>
+    <p class="lead">The link was cut short on the way. Ask your friend to send it once more.</p>
+    <button class="primary" data-write>Write one instead</button>
+  </section>
+
+  <p class="footer"><a href="../">Senny</a> · <a href="../privacy/">Privacy</a></p>
+</main>
+</body>
+</html>
