@@ -50,6 +50,7 @@ strong { color: var(--ink); }
   margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule);
   text-align: center; color: var(--ink2); font-size: 0.9rem;
 }
+.credit { margin-top: 12px; padding-top: 0; border-top: 0; font-size: 0.8rem; }
 .effective { text-align: center; color: var(--ink2); font-size: 0.9rem; margin-bottom: 32px; }
 
 /* The letter and the quote checker both use these. */
@@ -66,10 +67,11 @@ strong { color: var(--ink); }
   text-align: center; text-decoration: none; cursor: pointer;
 }
 .quiet { padding: 6px; border: 0; background: none; color: var(--leaf); font: inherit; cursor: pointer; }
-.outlined {
-  display: inline-block; margin-top: 4px; padding: 8px 16px; border: 1.5px solid var(--leaf);
-  border-radius: 10px; color: var(--leaf); text-decoration: none;
-}
+/* Apple's artwork and Apple's rules: never recolour or animate it, one to a
+   page, at least 40px tall, and a quarter of its height clear all round. */
+.badge { display: inline-block; margin: 12px 0; border-radius: 8px; }
+.badge img { display: block; width: auto; height: 48px; }
+.center { text-align: center; }
 .primary:focus-visible, .quiet:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 2px solid var(--terracotta); outline-offset: 3px;
 }
