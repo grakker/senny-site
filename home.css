@@ -97,8 +97,9 @@ figcaption { display: grid; min-height: 6.4em; align-content: start; }
 
 .why { display: grid; gap: 18px; justify-items: center; text-align: center; }
 .why h2 { text-align: center; }
-.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px; }
-.buttons .primary { width: auto; padding: 12.5px 26px; font-size: 1.05rem; }
+/* Apple allows its badge once on a page, so further down the button is ours. */
+.get { display: grid; gap: 14px; justify-items: center; margin-top: 8px; text-align: center; }
+.get .primary { width: auto; padding: 16px clamp(12px, 4vw, 30px); font-size: clamp(1rem, 4.8vw, 1.15rem); }
 
 footer.wrap { display: grid; gap: 10px; padding-top: 36px; padding-bottom: 56px; text-align: center; }
 footer p { color: var(--ink2); font-size: 0.95rem; }
