@@ -1,0 +1,120 @@
+/* The home page. Colours and shared pieces are in style.css. */
+:root { --sun: #e6d3a3; --band: #ece4d0; --dusk: #1f2436; }
+@media (prefers-color-scheme: dark) { :root { --sun: #3a3220; --band: #1f1d16; --dusk: #10131f; } }
+
+[hidden], html:not(.ready) .js { display: none !important; }
+body { padding: 0; font-size: 1.05rem; }
+main { max-width: none; }
+p, h1, h2, h3 { margin: 0; }
+h1, h2 { text-align: left; letter-spacing: -0.01em; line-height: 1.14; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); }
+h1 span { display: block; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
+.wrap { max-width: 1088px; margin: 0 auto; padding: 88px 24px; }
+.band { background: var(--band); }
+.big { max-width: 32em; color: var(--ink2); font-size: 1.22rem; line-height: 1.5; }
+.words { display: grid; gap: 20px; justify-items: start; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+
+/* The app's screens, never dressed up as a phone: Apple's rule, and tidier. */
+.shot { display: block; width: 100%; height: auto; border-radius: 9% / 4.2%; box-shadow: 0 18px 40px rgba(60, 45, 20, 0.22); }
+.shots { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
+.shots .back { grid-area: 1 / 1 / 2 / 8; transform: translateY(-20px); }
+.shots .front { position: relative; z-index: 1; grid-area: 1 / 5 / 2 / 13; }
+.shots.one .front { grid-area: 1 / 3 / 2 / 11; }
+
+.hero { background: linear-gradient(var(--sun), var(--bg)); }
+.hero .split { grid-template-columns: 1.15fr 1fr; gap: 48px; padding-top: 40px; padding-bottom: 56px; }
+nav.wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding-top: 24px; padding-bottom: 0; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav span { display: flex; gap: 22px; }
+.name { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: bold; }
+.hero .badge { margin: 13px 0 0; }
+.hero .badge img { height: 52px; }
+.promise { color: var(--ink2); }
+
+.stones { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.stones h2 { text-align: center; }
+figure { display: grid; gap: 22px; justify-items: center; width: min(720px, 100%, max(320px, 84vh)); margin-top: 18px; }
+.scene { width: 100%; }
+.scene img, .scene canvas { display: block; width: 100%; height: auto; border-radius: 22px; }
+figcaption { display: grid; min-height: 6.4em; align-content: start; }
+#day { font-size: 1.9rem; line-height: 1.3; font-variant-numeric: lining-nums tabular-nums; }
+#note { color: var(--terracotta); font-size: 1.1rem; }
+#days { width: min(560px, 100%); height: 36px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: grab; }
+#days::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--band); box-shadow: inset 0 0 0 1px var(--rule); }
+#days::-moz-range-track { height: 8px; border-radius: 4px; background: var(--band); box-shadow: inset 0 0 0 1px var(--rule); }
+#days::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 30px; margin-top: -11px; border: 0; border-radius: 9px; background: var(--leaf); box-shadow: 0 3px 8px rgba(60, 45, 20, 0.3); }
+#days::-moz-range-thumb { width: 44px; height: 30px; border: 0; border-radius: 9px; background: var(--leaf); box-shadow: 0 3px 8px rgba(60, 45, 20, 0.3); }
+#days:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 4px; border-radius: 9px; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 44px 0 0; padding: 0; list-style: none; }
+.steps li { margin: 0; }
+.steps .shot { aspect-ratio: 5 / 7; margin-bottom: 18px; border-radius: 20px; object-fit: cover; object-position: top; }
+.steps .middle { object-position: 50% 46%; }
+.steps h3 { font-size: 1.22rem; }
+.steps p { margin-top: 4px; color: var(--ink2); line-height: 1.5; }
+
+.taste { display: grid; gap: 28px; max-width: 768px; }
+.card { margin: 0; }
+.reading { display: grid; gap: 14px; padding: 32px; }
+.reading h3 { margin: 0; font-size: 1.8rem; line-height: 1.25; }
+.reading .by { color: var(--ink2); font-size: 0.95rem; }
+.reading .text { display: grid; gap: 14px; }
+.reading .text p { color: var(--ink); font-size: 1.15rem; }
+.reading .bubble { margin-top: 6px; background: var(--band); }
+.reading .bubble p { color: var(--ink); }
+.versions { display: flex; padding: 3px; border-radius: 10px; background: var(--rule); }
+.versions button { flex: 1; padding: 9px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
+.versions button[aria-pressed="true"] { background: var(--card); }
+
+.dusk { background: var(--dusk); }
+.dusk h2 { color: #ece6d6; }
+.dusk p { color: #c9c6bb; }
+.dusk .kicker { color: #e0a06f; }
+
+.outlined { display: inline-block; padding: 11px 20px; border: 1.5px solid var(--leaf); border-radius: 14px; color: var(--leaf); text-decoration: none; }
+
+/* The question and its answer take turns in one space, so nothing jumps. */
+.guess { padding: 32px; }
+.guess .kicker { color: var(--terracotta); }
+.guess blockquote { margin: 12px 0 24px; font-size: clamp(1.45rem, 2.5vw, 1.8rem); font-weight: bold; line-height: 1.3; }
+.turn { display: grid; }
+.turn > * { grid-area: 1 / 1; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-self: start; }
+.choices .primary { padding: 13px 10px; }
+.choices .bubble { grid-column: 1 / -1; margin-top: 6px; }
+#verdict { display: grid; gap: 14px; align-content: start; min-height: 14em; }
+#verdict:empty { pointer-events: none; }
+#verdict .no { color: var(--terracotta); font-size: 2.4rem; font-weight: bold; line-height: 1.1; }
+#verdict .answer { color: var(--ink); }
+.guess .bubble { background: var(--band); }
+.guess .bubble p { color: var(--ink); }
+
+.pair .ipad { grid-area: 1 / 1 / 2 / 12; border-radius: 22px; }
+.pair .watch { grid-area: 1 / 9 / 2 / 13; align-self: end; border-radius: 26px; transform: translateY(28px); }
+
+.why { display: grid; gap: 18px; justify-items: center; text-align: center; }
+.why h2 { text-align: center; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px; }
+.buttons .primary { width: auto; padding: 12.5px 26px; font-size: 1.05rem; }
+
+footer.wrap { display: grid; gap: 10px; padding-top: 36px; padding-bottom: 56px; text-align: center; }
+footer p { color: var(--ink2); font-size: 0.95rem; }
+footer .credit { margin: 0; padding: 0; font-size: 0.8rem; }
+
+@media (max-width: 800px) {
+  .wrap { padding: 60px 22px; }
+  nav.wrap { padding-top: 18px; padding-bottom: 0; }
+  nav span { gap: 18px; }
+  .hero .split { gap: 40px; padding-top: 32px; padding-bottom: 36px; }
+  .split, .hero .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .split .words { order: -1; }
+  .shots { width: 100%; max-width: 440px; margin: 0 auto; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .reading, .guess { padding: 22px; }
+  #verdict { min-height: 18.2em; }
+}
+@media (min-width: 801px) { h1 { font-size: clamp(2.2rem, 4.4vw, 3.1rem); } }
+@media (max-width: 380px) { .choices { grid-template-columns: 1fr; } }

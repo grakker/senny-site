@@ -3,17 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Senny: a free daily philosophy and meditation app</title>
 <meta name="description" content="A free philosophy and meditation app for iPhone, iPad and Apple Watch. One short reading a day in plain English, and a sanctuary you build a day at a time.">
 <link rel="canonical" href="https://senny.app/">
 <meta property="og:title" content="Senny: a free daily philosophy and meditation app">
 <meta property="og:description" content="One short reading a day, in plain English, from people who thought about this for a living.">
-<meta property="og:image" content="https://senny.app/senny.png">
+<meta property="og:image" content="https://senny.app/card.png">
 <meta property="og:url" content="https://senny.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Senny">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6790199078">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<script type="module" src="home.js"></script>
 <link rel="icon" href="senny.png">
 <script type="application/ld+json">
 {
@@ -51,77 +55,118 @@
 </script>
 </head>
 <body>
+<header class="hero">
+  <nav class="wrap"><a class="name" href="./"><img src="senny.png" alt="" width="44" height="44">Senny</a>
+    <span><a href="letter/">Letters</a> <a href="said/">Quotes</a> <a href="support/">Help</a></span></nav>
+  <div class="wrap split">
+    <div class="words">
+      <h1><span>Two thousand years of good advice,</span> <span>a few minutes at a time.</span></h1>
+      <p class="big">Senny is a philosopher who lives in your phone. He read all the ancients so you don't have to, and every day he hands you one good page.</p>
+      <a class="badge" href="https://apps.apple.com/app/id6790199078"><img src="app-store-badge.svg" alt="Download on the App Store" width="156" height="52"></a>
+      <p class="promise">Free. No ads, no subscription, no account.</p>
+    </div>
+    <div class="shots">
+      <img class="shot back" src="home/sanctuary.webp" alt="A finished sanctuary, with Senny waving from the porch" width="640" height="1391">
+      <img class="shot front" src="home/today.webp" alt="Senny's Today page: the day's reading, and two small things to do after it" width="640" height="1391">
+    </div>
+  </div>
+</header>
+
 <main>
-  <img class="mark" src="senny.png" alt="Senny, a friendly cartoon philosopher">
-  <h1>Senny</h1>
-  <p class="tagline">Your personal philosopher. Free forever.</p>
+<section class="wrap stones">
+  <h2>Every day you show up, you lay a stone.</h2>
+  <p class="big">Miss a week and nothing falls. Go on, drag it.</p>
+  <figure>
+    <div class="scene"><img src="home/day-50.webp" alt="A small temple going up one stone at a time, over fifty days" width="960" height="678"><canvas id="scene" width="960" height="678" hidden></canvas></div>
+    <input id="days" class="js" type="range" min="1" max="51" value="51" aria-label="Days of practice">
+    <figcaption><strong id="day">Day 50</strong> <span id="note">Senny moves in.</span></figcaption>
+  </figure>
+</section>
 
-  <p>Senny is a free philosophy and meditation app for iPhone, iPad and Apple
-  Watch: one short reading a day in plain English, from fourteen traditions, and a
-  sanctuary that grows by a stone each day you practice. With meditation,
-  breathing, one goal that matters and a journal, all guided by a funny, kind
-  philosopher, also called Senny, who read everything so you don't have to.</p>
-  <p class="center"><a class="badge" href="https://apps.apple.com/app/id6790199078"><img src="app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a></p>
+<section class="band"><div class="wrap">
+  <h2>One small routine. Senny walks you through it.</h2>
+  <ol class="steps">
+    <li><img class="shot" src="home/reading.webp" alt="" loading="lazy" width="640" height="1391"><h3>Read one page</h3><p>Seneca, Lao Tzu, the Buddha, the Vikings. Plain English first, the original one tap away.</p></li>
+    <li><img class="shot" src="home/tasks.webp" alt="" loading="lazy" width="640" height="1391"><h3>Pick One Thing</h3><p>The one that matters today. He checks in, kindly, until it's done.</p></li>
+    <li><img class="shot middle" src="home/breathe.webp" alt="" loading="lazy" width="640" height="1391"><h3>Breathe, or sit</h3><p>A circle to follow, or a quiet timer. He doesn't say a word.</p></li>
+    <li><img class="shot" src="home/journal.webp" alt="" loading="lazy" width="640" height="1391"><h3>Write a line</h3><p>The morning's page asks a question. The evening is for answering it.</p></li>
+  </ol>
+</div></section>
 
-  <div class="card">
-    <h3><a href="letter/">Send a letter to a friend</a></h3>
-    <p>Pick a good line, say why, and seal it with wax. It opens in the
-    morning, and they don't need the app to read it.</p>
+<section class="wrap taste">
+  <h2>Try a page.</h2>
+  <!-- reading: aristotle-habit-reading -->
+  <article class="card reading">
+    <h3>We Become What We Do</h3>
+    <p class="by">Aristotle, Nicomachean Ethics, Book II (trans. D. P. Chase)</p>
+    <div class="versions js"><button type="button" aria-pressed="true" data-shows="plain">Plain English</button><button type="button" aria-pressed="false" data-shows="original">Original</button></div>
+    <p class="by" id="label">Retold by Senny, not word for word</p>
+    <div class="text" id="plain"><p>We get good qualities by practicing them first, the same way we learn a craft. We learn to make things by making them. People become builders by building, and harp players by playing the harp. In the same way, we become fair by doing fair things, self-controlled by showing self-control, and brave by doing brave things.</p><p>You can see it in whole cities too. The people who make the laws make citizens good by training their habits. That is what every lawmaker is trying to do. The ones who do it badly miss their aim, and that is the difference between a good system and a bad one.</p><p>The same practice can build a quality or ruin it. Playing the harp makes both good players and bad ones. Build well and you become a good builder. Build badly and you become a bad one.</p></div>
+    <div class="text" id="original" hidden=""><p>But the Virtues we get by first performing single acts of working, which, again, is the case of other things, as the arts for instance; for what we have to make when we have learned how, these we learn how to make by making: men come to be builders, for instance, by building; harp-players, by playing on the harp: exactly so, by doing just actions we come to be just; by doing the actions of self-mastery we come to be perfected in self-mastery; and by doing brave actions brave. And to the truth of this testimony is borne by what takes place in communities: because the law-givers make the individual members good men by habituation, and this is the intention certainly of every law-giver, and all who do not effect it well fail of their intent; and herein consists the difference between a good Constitution and a bad. Again, every Virtue is either produced or destroyed from and by the very same circumstances: art too in like manner; I mean it is by playing the harp that both the good and the bad harp-players are formed: and similarly builders and all the rest; by building well men will become good builders; by doing it badly bad ones.</p></div>
+    <div class="bubble"><img src="senny.png" alt="Senny" width="48" height="48"><p>Which small action, repeated, is quietly building the person you'll be next year?</p></div>
+  </article>
+  <!-- /reading -->
+</section>
+
+<section class="band dusk"><div class="wrap split">
+  <div class="shots one"><img class="shot front" src="home/door.webp" alt="A line from Thoreau, with two buttons: Never mind, keep it shut, and Let me in for 15 minutes" loading="lazy" width="640" height="1391"></div>
+  <div class="words">
+    <p class="kicker">Coming in version 1.4</p>
+    <h2>Senny at the door</h2>
+    <p class="big">Pick the apps you open without quite deciding to. Senny meets you there first, with one good line and two buttons: a minute with him, or straight&nbsp;in.</p>
+    <p>It isn't a lock, and he doesn't keep score.</p>
   </div>
-  <div class="card">
-    <h3><a href="said/">Did they really say that?</a></h3>
-    <p>Paste in a quote by Marcus Aurelius, Confucius or the Buddha, and
-    Senny looks for it in the actual books.</p>
+</div></section>
+
+<section class="wrap split letters">
+  <div class="words">
+    <h2>Send somebody a good line.</h2>
+    <p class="big">Seal it with wax and it opens in the morning. They don't need the app to read it, and you don't need it to write one.</p>
+    <a class="outlined" href="letter/">Write a letter</a>
   </div>
+  <div class="shots one"><img class="shot front" src="home/letter.webp" alt="A sealed envelope from a friend, with a button to break the seal" loading="lazy" width="640" height="1391"></div>
+</section>
 
-  <h2>Get help</h2>
-  <p>Email <a href="mailto:grakovsky@gmail.com">grakovsky@gmail.com</a> and
-  a human (not a philosopher, sadly) will get back to you.</p>
-  <p>When reporting a problem, it helps to include:</p>
-  <ul>
-    <li>Your iPhone or iPad model and its iOS version</li>
-    <li>What you tapped, what you expected, and what happened instead</li>
-  </ul>
-
-  <h2>Common questions</h2>
-
-  <div class="card">
-    <h3>Do I need an account?</h3>
-    <p>No. Senny works the moment you open it, with no email, no password
-    and no sign-up.</p>
+<section class="band"><div class="wrap split said">
+  <div class="words">
+    <h2>He checks his sources.</h2>
+    <p class="big">All 402 quotes and 135 readings in Senny were checked, word for word, against the books they come from. The internet has enough fake Marcus Aurelius.</p>
+    <a class="outlined" href="said/">Check a quote of yours</a>
   </div>
-
-  <div class="card">
-    <h3>Does it work offline?</h3>
-    <p>Yes. Every core feature works in airplane mode and syncs when
-    it can.</p>
+  <div class="card guess">
+    <p class="kicker">Did Aristotle say this?</p>
+    <blockquote>“We are what we repeatedly do. Excellence, then, is not an act, but a habit.”</blockquote>
+    <div class="turn">
+      <div class="choices" id="choices"><a class="primary" href="said/we-are-what-we-repeatedly-do/">Yes, he did</a><a class="primary" href="said/we-are-what-we-repeatedly-do/">No, he didn't</a>
+        <div class="bubble"><img src="senny.png" alt="Senny" width="48" height="48"><p>Take your time. Most mugs have made up their minds.</p></div></div>
+      <div id="verdict" aria-live="polite"></div>
+    </div>
   </div>
+</div></section>
 
-  <div class="card">
-    <h3>I missed a day. Did I lose my sanctuary?</h3>
-    <p>Never. Stones never fall. The light dims to dusk until you return,
-    and the first stone after a break brings the dawn. Mortar (earned every
-    7 straight days) can cover a missed day automatically.</p>
+<section class="wrap split devices">
+  <div class="shots pair">
+    <img class="shot ipad" src="home/ipad.webp" alt="Senny on iPad, with the day's reading beside the day's list" loading="lazy" width="1100" height="1467">
+    <img class="shot watch" src="home/watch.webp" alt="Senny on Apple Watch: a twelve day streak" loading="lazy" width="416" height="496">
   </div>
-
-  <div class="card">
-    <h3>What do tips buy?</h3>
-    <p>Figs, metaphorically. Tips keep the app free for everyone and
-    unlock nothing, and that's the point.</p>
+  <div class="words">
+    <h2>On your phone, your iPad and your wrist.</h2>
+    <p class="big">It works in airplane mode. Your journal is yours: export it, or delete everything, any time.</p>
   </div>
+</section>
 
-  <div class="card">
-    <h3>How do I export or delete my data?</h3>
-    <p>Journal export: Library → Journal → Export. Delete everything:
-    Library → Settings &amp; tip jar → Delete all data.</p>
-  </div>
-
-  <p class="footer">
-    <a href="privacy/">Privacy Policy</a> · © 2026 Gregory Rakovsky
-  </p>
-  <p class="footer credit">Apple, the Apple logo, App Store, iPhone, iPad and
-  Apple Watch are trademarks of Apple Inc., registered in the U.S. and other
-  countries.</p>
+<section class="band"><div class="wrap why">
+  <img src="senny.png" alt="Senny, a friendly cartoon philosopher" width="96" height="96">
+  <h2>Why is it free?</h2>
+  <p class="big">Because the people who most need a calmer day are often the ones who can't pay for it. There's a tip jar. Tips buy figs and unlock nothing.</p>
+  <p class="buttons"><a class="primary" href="https://apps.apple.com/app/id6790199078">Get Senny</a><a class="outlined" href="support/">Questions and help</a></p>
+</div></section>
 </main>
+
+<footer class="wrap">
+  <p><a href="letter/">Send a letter</a> · <a href="said/">Check a quote</a> · <a href="support/">Help</a> · <a href="mailto:grakovsky@gmail.com">Email</a> · <a href="privacy/">Privacy</a> · © 2026 Gregory Rakovsky</p>
+  <p class="credit">Some of what's here, like Senny at the door and the plain English pages, arrives with version 1.4.</p>
+  <p class="credit">Apple, the Apple logo, App Store, iPhone, iPad and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+</footer>
 </body>
 </html>
