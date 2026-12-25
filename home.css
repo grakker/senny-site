@@ -97,14 +97,27 @@ figcaption { display: grid; min-height: 6.4em; align-content: start; }
 
 .why { display: grid; gap: 18px; justify-items: center; text-align: center; }
 .why h2 { text-align: center; }
-/* Apple allows its badge once on a page, so further down the button is ours. */
-.get { display: grid; gap: 14px; justify-items: center; margin-top: 8px; text-align: center; }
-.get .primary { width: auto; padding: 16px clamp(12px, 4vw, 30px); font-size: clamp(1rem, 4.8vw, 1.15rem); }
+/* The two places that ask. Apple allows its badge once on a page, so further
+   down the button is ours, and this green is used for nothing else. */
+.get, .last { background: #2f5537; color: #dfe6d6; }
+.get h2, .last h2 { color: #faf7ef; }
+.get p, .last p { color: #dfe6d6; text-wrap: balance; }
+.get { display: grid; gap: 18px; justify-items: center; margin-top: 24px; padding: 48px 28px 40px; border-radius: 24px; box-shadow: 0 18px 40px rgba(60, 45, 20, 0.22); text-align: center; }
+.get h2 { text-align: center; }
+.temple { display: block; width: 100%; height: auto; border-radius: 22px; }
+.download { display: inline-block; margin: 6px 0; padding: 20px 36px; border-radius: 16px; background: #f6e3ac; color: #1f2a20; box-shadow: 0 5px 0 #c9a855; font-size: 1.3rem; font-weight: bold; text-align: center; text-decoration: none; }
+.download:hover { background: #fbeec6; }
+.download:active { box-shadow: 0 1px 0 #c9a855; transform: translateY(4px); }
+.download:focus-visible { outline: 3px solid #faf7ef; outline-offset: 4px; }
 
 footer.wrap { display: grid; gap: 10px; padding-top: 36px; padding-bottom: 56px; text-align: center; }
 footer p { color: var(--ink2); font-size: 0.95rem; }
 footer .credit { margin: 0; padding: 0; font-size: 0.8rem; }
 
+@media (max-width: 1040px) {
+  .download { padding: 15px 40px; line-height: 1.3; }
+  .download span { display: block; font-size: 1rem; font-weight: normal; }
+}
 @media (max-width: 800px) {
   .wrap { padding: 60px 22px; }
   nav.wrap { padding-top: 18px; padding-bottom: 0; }
@@ -114,6 +127,9 @@ footer .credit { margin: 0; padding: 0; font-size: 0.8rem; }
   .split .words { order: -1; }
   .shots { width: 100%; max-width: 440px; margin: 0 auto; }
   .steps { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .get { padding: 36px 14px 32px; }
+  .last .words { justify-items: center; text-align: center; }
+  .last h2 { text-align: center; }
   .reading, .guess { padding: 22px; }
   #verdict { min-height: 18.2em; }
 }
