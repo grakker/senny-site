@@ -13,6 +13,7 @@ p.small { margin: 14px 0; text-align: left; }
 
 /* The verdict is a word first. The color only says it again. */
 .verdict { margin: 4px 0 18px; font-size: 2.4rem; font-weight: bold; line-height: 1.2; }
+.answer { margin-bottom: 18px; font-size: 1.15rem; }
 .no { color: var(--terracotta); }
 .yes { color: var(--leaf); }
 .close { color: var(--ink2); }
