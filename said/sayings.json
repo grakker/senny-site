@@ -108,6 +108,12 @@
   "verdict": "close"
  },
  {
+  "slug": "the-only-constant-is-change",
+  "who": "Heraclitus",
+  "saying": "The only constant in life is change.",
+  "verdict": "close"
+ },
+ {
   "slug": "choose-a-job-you-love",
   "who": "Confucius",
   "saying": "Choose a job you love, and you will never have to work a day in your life.",
@@ -132,6 +138,12 @@
   "verdict": "no"
  },
  {
+  "slug": "give-a-man-a-fish",
+  "who": "Lao Tzu",
+  "saying": "Give a man a fish, and you feed him for a day. Teach a man to fish, and you feed him for a lifetime.",
+  "verdict": "no"
+ },
+ {
   "slug": "holding-on-to-anger",
   "who": "The Buddha",
   "saying": "Holding on to anger is like grasping a hot coal with the intent of throwing it at someone else; you are the one who gets burned.",
@@ -148,6 +160,12 @@
   "who": "The Buddha",
   "saying": "The mind is everything. What you think you become.",
   "verdict": "close"
+ },
+ {
+  "slug": "when-the-student-is-ready",
+  "who": "The Buddha",
+  "saying": "When the student is ready, the teacher will appear.",
+  "verdict": "no"
  },
  {
   "slug": "what-lies-behind-us",
@@ -178,5 +196,11 @@
   "who": "Friedrich Nietzsche",
   "saying": "And those who were seen dancing were thought to be insane by those who could not hear the music.",
   "verdict": "no"
+ },
+ {
+  "slug": "he-who-has-a-why-to-live-for",
+  "who": "Friedrich Nietzsche",
+  "saying": "He who has a why to live for can bear almost any how.",
+  "verdict": "yes"
  }
 ]
